@@ -1,0 +1,16 @@
+{
+  "short_name": "EEEP",
+  "name": "Ethiopian Entrance Exam Preparation Platform",
+  "description": "Prepare for Ethiopian National Entrance Exam with practice tests, study materials, and mock exams.",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#27ae60",
+  "background_color": "#ffffff"
+}

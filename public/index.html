@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#27ae60" />
+  <meta name="description" content="Ethiopian Entrance Exam Preparation Platform" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <title>EEEP - Ethiopian Entrance Exam Preparation</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #root {
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ============================================
+       UNIVERSAL GREEN SPINNER (4-CIRCLE)
+       ============================================ */
+
+    /* Full Page Loading - Initial HTML spinner */
+    .initial-loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      z-index: 9999;
+      transition: opacity 0.1s ease, visibility 0.1s ease;
+    }
+
+    /* React app loaded - hide initial spinner */
+    .react-loaded .initial-loading {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      display: none !important;
+    }
+
+    /* Large Spinner (80px) - App Loading */
+    .green-spinner-large {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+    }
+
+    /* Medium Spinner (40px) - Modal Loading */
+    .green-spinner-medium {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      margin: 0 auto;
+    }
+
+    /* Small Spinner (20px) - Button Loading */
+    .green-spinner-small {
+      position: relative;
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    /* Common spinner circles */
+    .spinner-circle {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      animation: spin 0.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+
+    .medium-spinner-circle {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      animation: spin 0.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+
+    .small-spinner-circle {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      animation: spin 0.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+
+    /* Large spinner circles */
+    .green-spinner-large .spinner-circle:nth-child(1) {
+      border-top-color: #27ae60;
+      animation-delay: -0.225s;
+    }
+
+    .green-spinner-large .spinner-circle:nth-child(2) {
+      border-right-color: #2ecc71;
+      animation-delay: -0.15s;
+    }
+
+    .green-spinner-large .spinner-circle:nth-child(3) {
+      border-bottom-color: #27ae60;
+      animation-delay: -0.075s;
+    }
+
+    .green-spinner-large .spinner-circle:nth-child(4) {
+      border-left-color: #2ecc71;
+      animation-delay: 0s;
+    }
+
+    /* Medium spinner circles */
+    .green-spinner-medium .medium-spinner-circle:nth-child(1) {
+      border-top-color: #27ae60;
+      animation-delay: -0.225s;
+    }
+
+    .green-spinner-medium .medium-spinner-circle:nth-child(2) {
+      border-right-color: #2ecc71;
+      animation-delay: -0.15s;
+    }
+
+    .green-spinner-medium .medium-spinner-circle:nth-child(3) {
+      border-bottom-color: #27ae60;
+      animation-delay: -0.075s;
+    }
+
+    .green-spinner-medium .medium-spinner-circle:nth-child(4) {
+      border-left-color: #2ecc71;
+      animation-delay: 0s;
+    }
+
+    /* Small spinner circles (green for buttons) */
+    .green-spinner-small .small-spinner-circle:nth-child(1) {
+      border-top-color: #27ae60;
+      animation-delay: -0.225s;
+    }
+
+    .green-spinner-small .small-spinner-circle:nth-child(2) {
+      border-right-color: #2ecc71;
+      animation-delay: -0.15s;
+    }
+
+    .green-spinner-small .small-spinner-circle:nth-child(3) {
+      border-bottom-color: #27ae60;
+      animation-delay: -0.075s;
+    }
+
+    .green-spinner-small .small-spinner-circle:nth-child(4) {
+      border-left-color: #2ecc71;
+      animation-delay: 0s;
+    }
+
+    /* Loading Text */
+    .loading-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: #27ae60;
+      font-weight: 500;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .loading-text-small {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #27ae60;
+      font-weight: 500;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Smooth transitions */
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root">
+    <div class="initial-loading">
+      <div class="green-spinner-large">
+        <div class="spinner-circle"></div>
+        <div class="spinner-circle"></div>
+        <div class="spinner-circle"></div>
+        <div class="spinner-circle"></div>
+      </div>
+      <div class="loading-text">Loading EEEP...</div>
+    </div>
+  </div>
+</body>
+
+</html>

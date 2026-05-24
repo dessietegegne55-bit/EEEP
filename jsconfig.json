@@ -1,0 +1,70 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "target": "ES2020",
+        "module": "ESNext",
+        "jsx": "react-jsx",
+        "allowSyntheticDefaultImports": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "moduleResolution": "node",
+        "allowJs": true,
+        "checkJs": false,
+        "noEmit": true,
+        "isolatedModules": true,
+        "paths": {
+            "@/*": [
+                "./src/*"
+            ],
+            "@components/*": [
+                "./src/components/*"
+            ],
+            "@pages/*": [
+                "./src/pages/*"
+            ],
+            "@services/*": [
+                "./src/services/*"
+            ],
+            "@store/*": [
+                "./src/store/*"
+            ],
+            "@utils/*": [
+                "./src/utils/*"
+            ],
+            "@hooks/*": [
+                "./src/hooks/*"
+            ],
+            "@styles/*": [
+                "./src/styles/*"
+            ],
+            "@assets/*": [
+                "./src/assets/*"
+            ],
+            "@config/*": [
+                "./src/config/*"
+            ],
+            "@helpers/*": [
+                "./src/helpers/*"
+            ],
+            "@constants/*": [
+                "./src/constants/*"
+            ]
+        }
+    },
+    "include": [
+        "src/**/*",
+        "src/**/*.js",
+        "src/**/*.jsx",
+        "src/**/*.json"
+    ],
+    "exclude": [
+        "node_modules",
+        "build",
+        "dist",
+        "coverage",
+        ".vscode",
+        ".git"
+    ]
+}
